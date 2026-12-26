@@ -1,7 +1,7 @@
 """Exercise only this test instance in WebView2. Does not send cloud requests."""
 import os, pathlib, socket, subprocess, time, urllib.request, ctypes
 from ctypes import wintypes
-from playwright.sync_api import sync_playwright
+from playwright.sync_api import sync_playwright, expect
 desktop=pathlib.Path(__file__).resolve().parent
 root=desktop.parent
 app=pathlib.Path(os.environ['LOCALAPPDATA'])/'Programs/ZhigongCNC'
@@ -41,8 +41,8 @@ try:
         assert 'Ø40' in page.inner_text('#source'),ascii(page.inner_text('body')[:250])
         assert page.is_visible('#plot canvas')
         page.click('#updates')
-        page.wait_for_function("document.getElementById('upCurrent').textContent.includes('v0.9.1')")
-        page.wait_for_function("!document.getElementById('upCheck').disabled",timeout=30000)
+        expect(page.locator('#upCurrent')).to_contain_text('v0.9.1')
+        expect(page.locator('#upCheck')).to_be_enabled(timeout=30000)
         print('Update status:',ascii(page.inner_text('#upMessage')),flush=True)
         page.screenshot(path=str(root/'qa-updates.png'))
         page.click('#close')

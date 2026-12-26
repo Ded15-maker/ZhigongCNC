@@ -52,9 +52,14 @@ def run():
             switch.click()
             assert panel_width()==chosen
             page.set_viewport_size({'width':760,'height':800})
-            page.wait_for_function("document.querySelector('#projectPanel').offsetWidth<=220")
+            def wait_width(matches):
+                for _ in range(100):
+                    if matches(panel_width()):return
+                    page.wait_for_timeout(40)
+                raise AssertionError(f"Unexpected sidebar width {panel_width()}")
+            wait_width(lambda width: width<=220)
             page.set_viewport_size({'width':1440,'height':943})
-            page.wait_for_function("width=>document.querySelector('#projectPanel').offsetWidth===width",arg=chosen)
+            wait_width(lambda width: width==chosen)
             switch.click()
             page.reload();ready()
             assert panel.is_visible() and panel_width()==chosen
