@@ -36,7 +36,8 @@ jobs:
           python-version: '3.12.10'
           architecture: x64
       - run: python -m venv .venv
-      - run: .\.venv\Scripts\python.exe -m pip install --only-binary=:all: -r requirements.txt
+      - run: |
+          .\.venv\Scripts\python.exe -m pip install --only-binary=:all: -r requirements.txt
       - run: .\.venv\Scripts\python.exe check_regressions.py
       - run: .\.venv\Scripts\python.exe check_cloud.py
       - run: .\.venv\Scripts\python.exe check_ui.py
@@ -58,7 +59,9 @@ jobs:
           "$sha  $name" | Set-Content release/SHA256SUMS.txt -Encoding ascii
           gh release create $tag $file.FullName release/SHA256SUMS.txt --verify-tag --draft --title "智工 CNC $tag · Windows 桌面版" --notes-file RELEASE_NOTES.md
           if ($LASTEXITCODE) { throw 'Draft upload failed' }
-          $assets = (gh release view $tag --json assets | ConvertFrom-Json).assets
+          $id = gh release view $tag --json databaseId --jq .databaseId
+          if ($LASTEXITCODE) { throw 'Cannot read release ID' }
+          $assets = (gh api "repos/$env:GITHUB_REPOSITORY/releases/$id" | ConvertFrom-Json).assets
           $item = $assets | Where-Object name -eq $name
           if ($assets.Count -ne 2 -or $item.size -ne $file.Length -or $item.digest -ne "sha256:$sha") { throw 'GitHub digest mismatch' }
           gh release edit $tag --draft=false --latest
