@@ -11,10 +11,10 @@ using Microsoft.Web.WebView2.WinForms;
 
 [assembly:AssemblyTitle("智工 CNC 桌面版")]
 [assembly:AssemblyProduct("智工 CNC")]
-[assembly:AssemblyVersion("0.9.0.0")]
-[assembly:AssemblyFileVersion("0.9.0.0")]
+[assembly:AssemblyVersion("0.9.1.0")]
+[assembly:AssemblyFileVersion("0.9.1.0")]
 
-sealed class Workbench : Form
+sealed partial class Workbench : Form
 {
     const string Product = "智工 CNC";
     readonly string root = AppDomain.CurrentDomain.BaseDirectory;
@@ -107,6 +107,7 @@ sealed class Workbench : Form
                     e.Cancel=true;
             };
             core.DownloadStarting += Download;
+            core.WebMessageReceived += UpdateCommand;
             core.NavigationCompleted += (s,e)=>{
                 if(IsDisposed)return;
                 loaded=e.IsSuccess;

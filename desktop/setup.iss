@@ -1,9 +1,9 @@
 [Setup]
 AppId=Zhigong.CNC.Desktop
 AppName=智工 CNC 桌面版
-AppVersion=0.9.0
-AppVerName=智工 CNC 桌面版 0.9
-VersionInfoVersion=0.9.0.0
+AppVersion=0.9.1
+AppVerName=智工 CNC 桌面版 0.9.1
+VersionInfoVersion=0.9.1.0
 VersionInfoDescription=智工 CNC 桌面版安装程序
 AppPublisher=智工 CNC
 DefaultDirName={localappdata}\Programs\ZhigongCNC
@@ -20,7 +20,7 @@ SetupIconFile=..\build-native\cnc.ico
 UninstallDisplayIcon={app}\ZhigongCNC.exe
 UninstallDisplayName=智工 CNC 桌面版
 OutputDir=..\release
-OutputBaseFilename=ZhigongCNC-0.9.0-Windows-x64-Setup
+OutputBaseFilename=ZhigongCNC-0.9.1-Windows-x64-Setup
 Compression=lzma2/fast
 SolidCompression=yes
 LZMANumBlockThreads=2
@@ -50,7 +50,14 @@ Name: "{userdesktop}\智工 CNC 桌面版"; Filename: "{app}\ZhigongCNC.exe"; Wo
 Filename: "{tmp}\vc_redist.x64.exe"; Parameters: "/install /passive /norestart"; StatusMsg: "正在安装 Microsoft Visual C++ 运行库…"; Flags: shellexec waituntilterminated; Check: NeedsVC
 Filename: "{app}\ZhigongCNC.exe"; WorkingDir: "{app}"; Description: "打开智工 CNC 桌面版"; Flags: postinstall nowait skipifsilent
 
+Filename: "{app}\ZhigongCNC.exe"; WorkingDir: "{app}"; Flags: nowait; Check: RestartAfterUpdate
+
 [Code]
+function RestartAfterUpdate: Boolean;
+begin
+  Result := WizardSilent and (ExpandConstant('{param:ZGUPDATE|0}') = '1');
+end;
+
 function NeedsVC: Boolean;
 var
   Installed, Minor: Cardinal;

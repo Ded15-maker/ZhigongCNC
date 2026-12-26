@@ -2,12 +2,18 @@
 
 **把图纸、工艺和程序草稿放在同一个 Windows 工作台里。** 打开阶梯轴示例，旋转三维模型，对照原图核对尺寸，再按工序整理加工思路。
 
-[下载 Windows x64 安装包](https://github.com/Ded15-maker/ZhigongCNC/releases/download/v0.9.0/ZhigongCNC-0.9.0-Windows-x64-Setup.exe)　·　[版本与校验文件](https://github.com/Ded15-maker/ZhigongCNC/releases/tag/v0.9.0)　·　[使用说明](使用说明.md)　·　[开发与构建](CONTRIBUTING.md)
+[下载 Windows x64 安装包](https://github.com/Ded15-maker/ZhigongCNC/releases/download/v0.9.1/ZhigongCNC-0.9.1-Windows-x64-Setup.exe)　·　[版本与校验文件](https://github.com/Ded15-maker/ZhigongCNC/releases/tag/v0.9.1)　·　[使用说明](使用说明.md)　·　[开发与构建](CONTRIBUTING.md)
 
 ![智工 CNC 桌面工作台，展示内置阶梯轴样件](workbench.png)
 
 > [!WARNING]
-> v0.9.0 供图纸分析、工艺准备和程序审核使用。系统编号 1 是占位值。回放展示设计轮廓，不包含真实刀具、夹具、机床行程或碰撞验证。**禁止将草稿直接用于机床。**
+> v0.9.1 供图纸分析、工艺准备和程序审核使用。系统编号 1 是占位值。回放展示设计轮廓，不包含真实刀具、夹具、机床行程或碰撞验证。**禁止将草稿直接用于机床。**
+
+## 更新桌面版
+
+v0.9.0 用户需先下载一次上方安装包，退出旧版后覆盖安装。从 v0.9.1 起，打开左侧栏底部的 **关于与更新**，点击 **检查更新**，查看新版说明后再选择下载。保存项目、关闭其他工作台窗口，点 **安装并重启**。安装包未签名，程序使用 GitHub 的 SHA-256 摘要核对下载内容。
+
+默认在启动时每 24 小时最多向 GitHub 查询一次正式版，可在同一窗口关闭。检查更新无需登录，不发送图纸、项目或 AI 密钥。源码版请通过 Git 获取更新。
 
 ## 试用第一张图
 

@@ -29,7 +29,7 @@ $python = '.\.venv\Scripts\python.exe'
 ```powershell
 .\.venv\Scripts\python.exe desktop\fetch_build.py
 .\.venv\Scripts\python.exe desktop\stage.py
-.\desktop\compile.ps1
+.\desktop\compile.ps1 -Test
 .\build-native\inno\tools\ISCC.exe desktop\setup.iss
 ```
 
@@ -38,3 +38,16 @@ $python = '.\.venv\Scripts\python.exe'
 ## 反馈问题
 
 请附操作系统、应用版本、文件格式、复现步骤和预期结果。用自制的最小样件复现，避免上传客户图纸、密钥、个人路径、数据库或生产程序。修改解析逻辑时请附回归测试，修改云端流程时请保留发送范围提示和人工确认步骤。
+
+## 维护者发布正式版
+
+在本仓库 main 分支中开发。更新 desktop/Launcher.cs 的两个版本号、desktop/setup.iss 中的版本和输出文件名、desktop/check_native.py 中的版本断言、RELEASE_NOTES.md 和相关文档。检查 git diff，明确选择要公开的文件并提交。本地安装包、用户数据和凭据不得入库。
+
+以 0.9.2 为例，第一条命令仅预览，第二条通过本机 Git 登录，将已审核的提交和版本标签一起推送至 GitHub。脚本不会替你暂存新文件。
+
+```powershell
+.\desktop\publish.ps1 -Version 0.9.2
+.\desktop\publish.ps1 -Version 0.9.2 -ConfirmRelease
+```
+
+[Windows release](https://github.com/Ded15-maker/ZhigongCNC/actions/workflows/release.yml) 仅对版本标签执行，在 Windows 环境测试源码、生成安装包并验证上传后的摘要，成功后才将草稿设为正式版。失败时先检查日志和草稿。若第三方下载内容变更，应查明原因并审核新文件后更新摘要。普通本地修改和不带标签的推送不会发布版本。

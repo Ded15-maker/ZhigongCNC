@@ -9,23 +9,23 @@ dest=cache/'app'
 runtime=dest/'runtime'
 work=dest/'engine'
 licenses=dest/'Notices'
-site=root/'.venv/Lib/site-packages'
+site=Path(sys.prefix)/'Lib/site-packages'
 def cp(src,target):
     target.parent.mkdir(exist_ok=True,parents=True)
     shutil.copyfile(src,target)
 def files():
     for name in ('app.py','geometry.py','cloud_ai.py','cloud_providers.py'):
         cp(root/name,work/name)
-    for name in ('appearance.js cloud.css cloud.js dwg-worker.js icon.svg index.html libredwg-web.js libredwg-web.wasm lucide.js lucide-LICENSE.txt paper.js process.js projects.css projects.js studio.css THREE-LICENSE.txt three.module.js ui.css ui.js view.js wasm-loader.js').split():
+    for name in ('updates.js appearance.js cloud.css cloud.js dwg-worker.js icon.svg index.html libredwg-web.js libredwg-web.wasm lucide.js lucide-LICENSE.txt paper.js process.js projects.css projects.js studio.css THREE-LICENSE.txt three.module.js ui.css ui.js view.js wasm-loader.js').split():
         cp(root/'static'/name,work/'static'/name)
     cp(root/'samples/step_shaft_sample.dxf',work/'samples/step_shaft_sample.dxf')
     for pkg in ['turning','dxf2gcode']:
         base=Path('vendor')/pkg
         for f in [*base.rglob('*.py'),base/'LICENSE']:
             cp(f,work/f)
-    for name in ['requirements.txt','THIRD_PARTY.md']:
+    for name in ['requirements.txt','THIRD_PARTY.md','LICENSE']:
         cp(root/name,licenses/name)
-    for name in ['Launcher.cs','setup.iss','stage.py','app.manifest','compile.ps1']:
+    for name in ['Launcher.cs','Updates.cs','fetch_build.py','setup.iss','stage.py','app.manifest','compile.ps1']:
         path=Path('desktop')/name
         if path.is_file(): cp(path,licenses/'desktop'/name)
     cp('desktop/Readme.txt',dest/'使用说明.txt')

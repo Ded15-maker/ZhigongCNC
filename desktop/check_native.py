@@ -5,6 +5,7 @@ from playwright.sync_api import sync_playwright
 desktop=pathlib.Path(__file__).resolve().parent
 root=desktop.parent
 app=pathlib.Path(os.environ['LOCALAPPDATA'])/'Programs/ZhigongCNC'
+app=pathlib.Path(os.environ.get('ZG_TEST_APP',app))
 exe=app/'ZhigongCNC.exe'
 with socket.socket() as s:
     s.bind(('127.0.0.1',0))
@@ -39,6 +40,12 @@ try:
         page.screenshot(path=str(root/'qa-windows.png'))
         assert 'Ø40' in page.inner_text('#source'),ascii(page.inner_text('body')[:250])
         assert page.is_visible('#plot canvas')
+        page.click('#updates')
+        page.wait_for_function("document.getElementById('upCurrent').textContent.includes('v0.9.1')")
+        page.wait_for_function("!document.getElementById('upCheck').disabled",timeout=30000)
+        print('Update status:',ascii(page.inner_text('#upMessage')),flush=True)
+        page.screenshot(path=str(root/'qa-updates.png'))
+        page.click('#close')
         page.click('#cloudConfig');page.wait_for_selector('.aiAssignment')
         page.click('#close')
         page.click('#modesreplay');page.click('#play');page.wait_for_timeout(500)

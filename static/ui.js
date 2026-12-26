@@ -1,3 +1,4 @@
+import {connectUpdates} from './updates.js?v=091'
 import {projectSidebar} from './projects.js?v=085'
 import {paperViewer} from './paper.js?v=08'
 import {groups,stockGroups,stockNames,format,assess,propose} from './process.js?v=08'
@@ -26,6 +27,7 @@ function modal(title,html){
 }
 const close=()=>$('modal').close()
 $('close').onclick=close
+connectUpdates({$,modal,close,icons,toast,dirty:()=>dirty||busy})
 function error(e){console.error(e);modal("操作未完成",'<p>'+esc(e.message||e)+'</p>'+btn("ack","知道了","primary"));$('ack').onclick=close}
 window.onunhandledrejection=e=>{e.preventDefault();error(e.reason)}
 async function wait(s,fn){
