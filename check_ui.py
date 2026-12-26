@@ -1,5 +1,5 @@
 """Focused offline integration check. Uses a temporary database."""
-import os, sys, subprocess, tempfile, pathlib, json
+import re, os, sys, subprocess, tempfile, pathlib, json
 from playwright.sync_api import sync_playwright
 from PIL import Image, ImageDraw, ImageFont
 def run():
@@ -13,7 +13,7 @@ def run():
             url=p.stdout.readline().strip()
             browser=pw.chromium.launch(channel='msedge',headless=True,args=['--enable-unsafe-swiftshader'])
             page=browser.new_page(viewport={"width":1440,"height":943},color_scheme='light')
-            page.set_default_timeout(10000)
+            page.set_default_timeout(30000)
             page.on('pageerror',lambda e:print('js',ascii(str(e)),flush=True))
             page.on('console',lambda ev:print('console',ascii(ev.text)[:350],flush=True) if ev.type=='error' else None)
             page.on('dialog',lambda d:d.accept())
@@ -24,6 +24,10 @@ def run():
             def shot(name):
                 page.wait_for_timeout(450)
                 page.screenshot(path=str(base/('qa-'+name+'.png')),full_page=True)
+            def sample_ready(tab):
+                tab.locator('#source').filter(has_text='Ø40').wait_for(timeout=90000)
+                tab.wait_for_selector('#busy',state='hidden',timeout=90000)
+            sample_ready(page)
             ready()
             shot('home')
             print(ascii(page.locator('body').inner_text())[:600],flush=True)
@@ -61,7 +65,7 @@ def run():
             page.set_viewport_size({'width':1440,'height':943})
             wait_width(lambda width: width==chosen)
             switch.click()
-            page.reload();ready()
+            page.reload();sample_ready(page);ready()
             assert panel.is_visible() and panel_width()==chosen
             divider.press('ArrowLeft')
             assert panel_width()==chosen-8
@@ -83,7 +87,7 @@ def run():
             assert page.get_attribute('#labels','aria-pressed')=='true'
             page.emulate_media(color_scheme='light',reduced_motion='no-preference')
             page.click('#detailtabsdraft');assert page.locator('#detail tbody tr').count()==7
-            page.click('#modesreplay');page.click('#play');page.wait_for_timeout(350)
+            page.click('#modesreplay');page.click('#play');page.locator('#percent').filter(has_not_text=re.compile('^0%$')).wait_for()
             assert page.locator('#percent').inner_text()!='0%'
             page.click('#modesoriginal');page.wait_for_selector('#sheetImage')
             assert page.get_attribute('#sheetImage','src').startswith('data:image/svg+xml;')
@@ -206,7 +210,9 @@ def run():
             assert '偏小' in page.inner_text('#stockInfo')
             page.fill('#stockSize','30 × 36 × 20');assert '尺寸差 +5 / +1 / +5' in page.inner_text('#stockInfo')
             pic=Image.new('RGB',(720,480),'white')
-            ImageDraw.Draw(pic).text((100,190),'TEST 12345',font=ImageFont.truetype('arial.ttf',60),fill='black')
+            try:font=ImageFont.truetype('arial.ttf',60)
+            except OSError:font=ImageFont.load_default(size=60)
+            ImageDraw.Draw(pic).text((100,190),'TEST 12345',font=font,fill='black')
             img=pathlib.Path(folder)/'demo.png';pic.save(img);pic.save(img.with_suffix('.pdf'),save_all=True,append_images=[pic])
             page.set_input_files('#paperFile',str(img.with_suffix('.pdf')))
             page.wait_for_selector('#sheetImage')
@@ -237,7 +243,7 @@ def run():
             page.click('#open0');ready()
             other=browser.new_page(viewport={"width":1280,"height":850})
             other.on('dialog',lambda d:d.accept())
-            other.goto(url);other.wait_for_selector('#busy',state='hidden')
+            other.goto(url);sample_ready(other)
             other.click('#open0');other.wait_for_selector('#busy',state='hidden')
             page.fill('#material','40Cr');page.click('#save');page.click('#done');ready()
             other.fill('#material','Q355B');other.click('#save');other.click('#done')
