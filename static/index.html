@@ -1,0 +1,77 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>智工 CNC · 加工工作台</title><meta name="zg" content="__ZG_TOKEN__"><link rel="stylesheet" href="ui.css?v=082">
+<link rel="icon" href="icon.svg?v=082"><link rel="stylesheet" href="cloud.css?v=086"><link rel="stylesheet" href="studio.css?v=086"><link rel="stylesheet" href="projects.css?v=086"><script src="appearance.js?v=082"></script></head>
+<body><header><div class="bar"><div class="logo"><button id="openProjects" class="bare" title="收起项目侧栏" aria-label="收起项目侧栏" aria-controls="projectPanel" aria-expanded="true"><i data-lucide="panel-left"></i></button><img src="icon.svg?v=082" alt="">智工 <b>CNC</b></div>
+<nav aria-label="主导航"><button aria-current="page" class="selected" id="home"><i data-lucide="panels-top-left"></i>工作台</button><button id="library"><i data-lucide="book-open"></i>经验库</button></nav>
+<div class="rhs"><button id="cloudConfig" aria-haspopup="dialog"><i data-lucide="cloud-cog"></i>AI 接口</button><em></em><button id="config"><i data-lucide="settings-2"></i>设备设置</button><button id="appearance" title="切换深浅外观" aria-label="深色外观"><i data-lucide="moon"></i><i data-lucide="sun"></i></button></div></div></header>
+<div id="projectShade" hidden></div>
+<section id="projectPanel" role="complementary" aria-labelledby="projectHeading">
+ <div id="projectDivider" role="separator" tabindex="0" aria-controls="projectPanel" aria-label="项目侧栏宽度" aria-orientation="vertical" title="拖动调整侧栏宽度，双击恢复默认"></div>
+ <div class="projectBar">
+  <h2 id="projectHeading">项目记录</h2>
+  <button class="bare" id="refreshProjects" aria-label="刷新项目记录" title="刷新项目记录"><i data-lucide="refresh-cw"></i></button>
+  <button class="bare" id="collapseProjects" aria-label="收起项目记录" title="收起侧边栏 (Esc)"><i data-lucide="panel-left-close"></i></button>
+ </div>
+ <div class="projectSearch"><i data-lucide="search"></i><input id="projectQuery" type="search" autocomplete="off" aria-label="搜索项目名称或材料" placeholder="搜索项目名称或材料"></div>
+ <div id="projectScroll">
+  <div id="projectNotice" role="status">正在读取项目…</div>
+  <div id="projectList"></div>
+ </div>
+ <div class="projectFoot">
+  <button id="demo" class="bare"><i data-lucide="box"></i>打开样件<i data-lucide="arrow-up-right"></i></button>
+  <div><i data-lucide="hard-drive"></i>保存在本机<span id="projectCount"></span></div>
+ </div>
+</section>
+<div class="workspace"><main>
+<div class="heading"><div class="fileinfo"><div class="row"><h1 id="title">智工 CNC</h1><button id="rename" title="重命名项目" class="bare"><i data-lucide="pencil"></i></button><span id="badge" class="tag">示例</span></div><div class="secondary" id="source">正在读取本地图纸…</div></div>
+<div class="actions"><button id="save"><i data-lucide="save"></i>保存项目</button><button id="export"><i data-lucide="download"></i>导出</button><button class="primary" id="import"><i data-lucide="folder-open"></i>导入图纸</button></div></div>
+<section class="layout"><div class="left">
+<article class="viewport"><div class="toolbar"><div id="modes" class="tabs" role="group" aria-label="图纸视图"></div><div class="row"><button id="compare" class="bare" title="原图与当前视图并排对照" aria-pressed="false" hidden><i data-lucide="columns-2"></i>对照</button><button id="attachPaper" class="bare" title="关联原始图纸" hidden><i data-lucide="paperclip"></i><span>关联图纸</span></button><button id="labels" aria-pressed="true" class="bare" title="切换标注"><i data-lucide="ruler"></i></button><button id="expand" class="bare" title="全屏预览"><i data-lucide="maximize"></i></button></div></div>
+<div id="views">
+<section id="paper" hidden>
+<div id="sheetView"><img draggable="false" id="sheetImage" alt="原始图纸" hidden><span id="sheetMessage" role="status"></span></div>
+<div class="sheetTools">
+<span id="sheetName"></span>
+<div id="sheetPages" class="row" hidden><button class="bare" id="sheetPrev" title="原图上一页"><i data-lucide="chevron-left"></i></button><span id="sheetCount"></span><button class="bare" id="sheetNext" title="原图下一页"><i data-lucide="chevron-right"></i></button></div>
+<button class="bare" id="sheetMinus" title="缩小原图"><i data-lucide="minus"></i></button><button id="sheetFit" title="适应窗口" class="bare">100%</button><button class="bare" id="sheetPlus" title="放大原图"><i data-lucide="plus"></i></button>
+</div></section>
+<div id="stage"><div id="plot"></div><div id="overlay"></div><div id="vinfo"></div>
+<div class="vtools"><button title="重置视图" id="reset"><i data-lucide="scan"></i></button><button id="plus" title="放大"><i data-lucide="plus"></i></button><button id="minus" title="缩小"><i data-lucide="minus"></i></button></div>
+<div id="guide"></div><div id="playback" hidden><button id="play" class="bare" title="回放"><i data-lucide="play"></i></button><input id="progress" type="range" min="0" max="100" value="0"><span id="percent">0%</span></div>
+</div></div></article>
+<article class="details"><div class="toolbar"><div class="tabs" id="detailtabs" role="group" aria-label="图纸详情"></div><span id="units"></span></div><div id="detail"></div></article>
+</div>
+<aside>
+<article class="setup"><h2><i data-lucide="sliders-horizontal"></i>加工设置 <button id="machine" class="link"></button></h2>
+<div class="fields"><div class="matField"><div class="row"><label for="material">材料</label><button class="link" id="browseMat">材料库</button></div><input id="material" list="materials" placeholder="选牌号或自填"><datalist id="materials"></datalist></div><label>毛坯类型<select id="stock"></select></label>
+<div class="full stockField"><label for="stockSize">毛坯尺寸（mm）<span id="specLabel"></span></label><input id="stockSize" aria-describedby="stockInfo"><div id="stockInfo" role="status"></div></div>
+<label class="full">可用刀具<input id="tools" placeholder="输入刀号和名称，或从经验库填入"></label></div></article>
+<article class="plan"><h2><i data-lucide="list-ordered"></i>工艺草稿<span id="planSource" class="tag"></span><button class="link" id="editplan">编辑工序</button></h2><p id="planChange" hidden></p><div id="sequence"></div><div id="warning"><i data-lucide="triangle-alert"></i><span id="warningText"></span></div></article>
+<article class="assistant"><h2><i data-lucide="message-circle"></i>本地快捷指令<button class="link" id="help">指令示例</button></h2>
+<p id="reply">可以修改加工设置，或查询图纸尺寸。</p><form id="talk"><input id="ask" placeholder="例如，材料改成45号钢" autocomplete="off"><button class="primary" title="发送"><i data-lucide="arrow-up"></i></button></form></article>
+</aside></section>
+<footer><span>智工 CNC　v0.8　·　本地工作区</span><span>仅供工艺审核　 /　未连接机床</span></footer></main></div>
+<template id="aiNav">
+ <div class="aiNav" role="group" aria-label="AI 接口">
+  <button id="aiWork"><i data-lucide="sparkles"></i>云端 AI 编程</button>
+  <button id="aiStatus"><i data-lucide="sliders-horizontal"></i>接口设置</button>
+ </div>
+</template>
+<template id="aiHome">
+ <section id="aiProgram">
+  <div class="aiProject"><i data-lucide="file-box"></i><span id="aiProjectName"></span></div>
+  <div class="aiMenu">
+   <button id="aiDraft"><i data-lucide="scan-line"></i><span><b>AI 读图编程</b><small>核对识图结果后，再生成代码草稿</small></span><i data-lucide="chevron-right"></i></button>
+   <button id="aiCheck"><i data-lucide="shield-check"></i><span><b>单独检查代码</b><small>粘贴已有程序，无需发送当前图纸</small></span><i data-lucide="chevron-right"></i></button>
+   <button id="aiLast" hidden><i data-lucide="file-clock"></i><span><b></b><small></small></span><i data-lucide="chevron-right"></i></button>
+  </div>
+  <div class="row space aiSummaryHead"><b>模型分工</b><button class="link" id="aiEdit">设置模型与密钥</button></div>
+  <div id="aiHint" role="status">正在读取本机设置…</div>
+ </section>
+</template>
+<dialog id="modal" aria-labelledby="mt"><div class="dialoghead"><h2 id="mt"></h2><button id="close" class="bare" title="关闭"><i data-lucide="x"></i></button></div><div id="mb"></div></dialog>
+<input type="file" id="paperFile" hidden accept=".pdf,.jpg,.jpeg,.png,.webp,.bmp,.dxf,.dwg">
+<input type="file" id="upload" hidden accept=".dwg,.dxf,.pdf,.jpg,.jpeg,.png,.webp,.bmp,.step,.stp,.igs,.iges">
+<div id="busy" hidden><div><div class="spinner"></div><span id="busytext"></span></div></div><div id="toast" hidden></div>
+<script src="lucide.js"></script><script type="module" src="ui.js?v=086"></script>
+</body></html>

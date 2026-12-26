@@ -1,0 +1,12 @@
+智工 CNC · Windows x64 0.9
+The installed engine contains editable Python and web sources, including the local integrations in engine/vendor. Third-party components remain under their own licenses. Native host and build inputs are listed under Notices/desktop. See runtime/LICENSE.txt (Python 3.12.10), runtime/packages/*dist-info (package versions and notices), engine/static/*LICENSE* and WebView2/LICENSE.txt and NOTICE.txt.
+
+Bundled source and license information
+DXF2GCODE geometry subset (GPL-3.0-or-later), FreeCAD TurningAddon sampling subset (LGPL-2.1) — engine/vendor, see THIRD_PARTY.md for upstream revisions.
+LibLathe 0.6.1 — liblathe-0.6.1.tar.gz and runtime/packages/liblathe*.dist-info.
+LibreDWG Web 0.10.0 (GPL-3.0), github.com/mlightcad/libredwg-web tag v0.10.0; see libredwg-web-0.10.0-source.zip, COPYING inside, bindings/javascript build scripts. Restore jsmn-src.zip to jsmn (commit 85695f3d5903b1cd5b4030efe50db3b4f5f3c928). The web worker loads locally, with the JavaScript module import path adjusted for the installed directory. The included source omits upstream sample drawings and prebuilt WASM.
+RapidOCR (Apache-2.0) https://github.com/RapidAI/RapidOCR
+OCP no-VTK (Apache-2.0) https://github.com/CadQuery/OCP
+Open CASCADE Technology, LGPL 2.1 with OCCT exception. See engine/vendor/turning/LICENSE and OCCT_LGPL_EXCEPTION.txt. Sources https://github.com/Open-Cascade-SAS/OCCT/tree/V8_0_0
+GEOS, LGPL 2.1 https://libgeos.org/usage/download/ (version as supplied with Shapely).
+The separate dynamically loaded libraries may be replaced with compatible builds. The requirements list also includes developer-only tools which are not installed by the application.
